@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PIXEL ARThur — Chaveiros Artesanais em Pixel Art</title>
+  <meta name="description" content="Chaveiros artesanais em pixel art feitos à mão, pixel por pixel. Encomende o seu!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0e17;
+      --bg2: #1a1a2e;
+      --bg3: #2e2e4a;
+      --yellow: #ffc800;
+      --yellow-light: #ffda4d;
+      --text: #fffffe;
+      --muted: #a7a9be;
+      --red: #e24b4a;
+      --green: #97c459;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pixel-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,200,0,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,200,0,0.05) 1px, transparent 1px);
+      background-size: 24px 24px;
+      animation: gridPulse 8s ease-in-out infinite;
+    }
+
+    @keyframes gridPulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      background: var(--yellow);
+      color: var(--bg);
+      padding: 6px 14px;
+      border-radius: 4px;
+      margin-bottom: 28px;
+      letter-spacing: 1px;
+      position: relative;
+      animation: fadeDown 0.6s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(20px, 5vw, 36px);
+      line-height: 1.7;
+      position: relative;
+      animation: fadeDown 0.6s 0.1s ease both;
+    }
+
+    .hero-title span { color: var(--yellow); }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--muted);
+      margin: 20px 0 36px;
+      line-height: 1.7;
+      max-width: 480px;
+      position: relative;
+      animation: fadeDown 0.6s 0.2s ease both;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--bg);
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      padding: 16px 28px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      position: relative;
+      animation: fadeDown 0.6s 0.3s ease both;
+    }
+    .hero-cta:hover { background: var(--yellow-light); transform: translateY(-3px); }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      color: var(--muted);
+      animation: bounce 2s ease-in-out infinite;
+    }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(8px);} }
+    @keyframes fadeDown { from{opacity:0;transform:translateY(-16px);} to{opacity:1;transform:translateY(0);} }
+
+    /* ── SEÇÕES ── */
+    section { padding: 64px 24px; max-width: 900px; margin: 0 auto; }
+
+    .section-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 12px;
+      color: var(--yellow);
+      text-align: center;
+      margin-bottom: 40px;
+      letter-spacing: 2px;
+    }
+
+    .pixel-divider {
+      text-align: center;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      color: var(--bg3);
+      letter-spacing: 6px;
+      padding: 8px 0;
+    }
+
+    /* ── CARROSSEL ── */
+    .carousel-outer {
+      position: relative;
+      overflow: hidden;
+      /* fade nas bordas */
+      mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 20px;
+      width: max-content;
+      /* animação contínua igual ao The News */
+      animation: scrollLeft 28s linear infinite;
+    }
+
+    .carousel-track:hover { animation-play-state: paused; }
+
+    @keyframes scrollLeft {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .c-card {
+      width: 200px;
+      flex-shrink: 0;
+      background: var(--bg2);
+      border: 1.5px solid var(--bg3);
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: center;
+      transition: border-color 0.25s, transform 0.25s;
+      cursor: default;
+    }
+    .c-card:hover { border-color: var(--yellow); transform: translateY(-6px); }
+
+    .c-card svg {
+      width: 128px;
+      height: 128px;
+      image-rendering: pixelated;
+      display: block;
+      margin: 0 auto 14px;
+    }
+
+    .c-name {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .c-tag {
+      display: inline-block;
+      font-size: 12px;
+      background: var(--bg3);
+      color: var(--muted);
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    /* ── COMO FUNCIONA ── */
+    .how-box {
+      background: var(--bg2);
+      border-radius: 20px;
+      padding: 40px 32px;
+    }
+
+    .steps { display: flex; flex-direction: column; gap: 28px; }
+
+    .step { display: flex; align-items: flex-start; gap: 20px; }
+
+    .step-num {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 14px;
+      color: var(--bg);
+      background: var(--yellow);
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-text strong {
+      display: block;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .step-text p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* ── FORMULÁRIO ── */
+    .form-card {
+      background: var(--bg2);
+      border: 1.5px solid var(--bg3);
+      border-radius: 20px;
+      padding: 36px 28px;
+    }
+
+    .form-row { margin-bottom: 20px; }
+
+    .form-row label {
+      display: block;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      color: var(--yellow);
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .form-row input,
+    .form-row textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1.5px solid var(--bg3);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: 'Nunito', sans-serif;
+      font-size: 15px;
+      padding: 12px 16px;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .form-row input:focus,
+    .form-row textarea:focus { border-color: var(--yellow); }
+
+    .form-row input.error,
+    .form-row textarea.error { border-color: var(--red); }
+
+    .form-row textarea { resize: vertical; min-height: 100px; }
+
+    .upload-label {
+      display: block;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      color: var(--yellow);
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .upload-area {
+      position: relative;
+      border: 2px dashed var(--bg3);
+      border-radius: 10px;
+      padding: 28px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      background: var(--bg);
+    }
+    .upload-area:hover { border-color: var(--yellow); background: #1a1a2e; }
+
+    .upload-area input[type=file] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .upload-icon { font-size: 32px; display: block; margin-bottom: 10px; }
+    .upload-hint { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .upload-filename {
+      display: none;
+      margin-top: 10px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      color: var(--yellow);
+    }
+
+    .whatsapp-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      margin-top: 28px;
+      background: #25d366;
+      color: #fff;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      padding: 18px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: background 0.2s, transform 0.15s;
+      text-decoration: none;
+    }
+    .whatsapp-btn:hover { background: #1ebe5d; transform: translateY(-2px); }
+
+    .whatsapp-icon { width: 24px; height: 24px; fill: #fff; flex-shrink: 0; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 48px 24px;
+      border-top: 1px solid var(--bg3);
+      margin-top: 0;
+    }
+
+    .footer-logo {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 14px;
+      color: var(--yellow);
+      margin-bottom: 12px;
+    }
+
+    footer p { font-size: 13px; color: var(--muted); line-height: 1.9; }
+
+    /* ── RESPONSIVO ── */
+    @media (max-width: 600px) {
+      .hero-sub { font-size: 15px; }
+      .form-card { padding: 24px 16px; }
+      .how-box { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="pixel-grid"></div>
+    <div class="hero-badge">✦ feito à mão, pixel por pixel ✦</div>
+    <h1 class="hero-title">PIXEL<br><span>ARThur</span></h1>
+    <p class="hero-sub">Chaveiros artesanais em pixel art, feitos com muito capricho — e muitos pontinhos coloridos.</p>
+    <a href="#encomenda" class="hero-cta">FAZER ENCOMENDA ↓</a>
+    <div class="hero-scroll">▼ role para ver</div>
+  </div>
+
+  <!-- CATÁLOGO -->
+  <section style="max-width: 100%; padding: 64px 0;">
+    <div class="section-title">✦ CATÁLOGO ✦</div>
+
+    <div class="carousel-outer">
+      <div class="carousel-track" id="carousel-track">
+
+        <!-- Coração -->
+        <div class="c-card">
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+            <rect width="16" height="16" fill="#0f0e17"/>
+            <rect x="1" y="4" width="2" height="2" fill="#e24b4a"/>
+            <rect x="3" y="2" width="2" height="2" fill="#e24b4a"/>
+            <rect x="5" y="2" width="2" height="2" fill="#f09595"/>
+            <rect x="7" y="2" width="2" height="2" fill="#f09595"/>
+            <rect x="9" y="2" width="2" height="2" fill="#e24b4a"/>
+            <rect x="11" y="2" width="2" height="2" fill="#e24b4a"/>
+            <rect x="13" y="4" width="2" height="2" fill="#e24b4a"/>
+            <rect x="1" y="6" width="2" height="2" fill="#e24b4a"/>
+            <rect x="3" y="4" width="2" height="4" fill="#e24b4a"/>
+            <rect x="5" y="4" width="6" height="4" fill="#f09595"/>
+            <rect x="11" y="4" width="2" height="4" fill="#e24b4a"/>
+            <rect x="13" y="6" width="2" height="2" fill="#e24b4a"/>
+            <rect x="3" y="8" width="2" height="2" fill="#e24b4a"/>
+            <rect x="5" y="8" width="6" height="2" fill="#f09595"/>
+            <rect x="11" y="8" width="2" height="2" fill="#e24b4a"/>
+            <rect x="5" y="10" width="6" height="2" fill="#e24b4a"/>
+            <rect x="7" y="12" width="2" height="2" fill="#e24b4a"/>
+          </svg>
+          <div class="c-name">coração</div>
+          <span class="c-tag">clássico</span>
+        </div>
+
+        <!-- Raio -->
+        <div class="c-card">
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+            <rect width="16" height="16" fill="#0f0e17"/>
+            <rect x="6" y="1" width="4" height="2" fill="#ffc800"/>
+            <rect x="4" y="3" width="2" height="2" fill="#ffc800"/>
+            <rect x="10" y="3" width="2" height="2" fill="#ffc800"/>
+            <rect x="3" y="5" width="2" height="2" fill="#ffc800"/>
+            <rect x="11" y="5" width="2" height="2" fill="#ffc800"/>
+            <rect x="2" y="7" width="12" height="3" fill="#ffc800"/>
+            <rect x="5" y="10" width="2" height="2" fill="#ffc800"/>
+            <rect x="9" y="10" width="2" height="2" fill="#ffc800"/>
+            <rect x="6" y="12" width="4" height="2" fill="#ffc800"/>
+            <rect x="6" y="4" width="4" height="5" fill="#ffda4d"/>
+          </svg>
+          <div class="c-name">raio</div>
+          <span class="c-tag">energia</span>
+        </div>
+
+        <!-- Smile -->
+        <div class="c-card">
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+            <rect width="16" height="16" fill="#0f0e17"/>
+            <rect x="4" y="1" width="8" height="2" fill="#fac775"/>
+            <rect x="2" y="3" width="2" height="8" fill="#fac775"/>
+            <rect x="12" y="3" width="2" height="8" fill="#fac775"/>
+            <rect x="4" y="11" width="8" height="2" fill="#fac775"/>
+            <rect x="4" y="3" width="8" height="8" fill="#fac77544"/>
+            <rect x="5" y="5" width="2" height="2" fill="#0f0e17"/>
+            <rect x="9" y="5" width="2" height="2" fill="#0f0e17"/>
+            <rect x="4" y="9" width="2" height="1" fill="#0f0e17"/>
+            <rect x="6" y="10" width="4" height="1" fill="#0f0e17"/>
+            <rect x="10" y="9" width="2" height="1" fill="#0f0e17"/>
+          </svg>
+          <div class="c-name">smile</div>
+          <span class="c-tag">alegria</span>
+        </div>
+
+        <!-- Hulk -->
+        <div class="c-card">
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+            <rect width="16" height="16" fill="#0f0e17"/>
+            <rect x="3" y="2" width="10" height="2" fill="#639922"/>
+            <rect x="2" y="4" width="12" height="2" fill="#639922"/>
+            <rect x="1" y="6" width="14" height="6" fill="#639922"/>
+            <rect x="2" y="12" width="12" height="2" fill="#639922"/>
+            <rect x="3" y="14" width="10" height="1" fill="#639922"/>
+            <rect x="4" y="3" width="8" height="9" fill="#97c45966"/>
+            <rect x="5" y="6" width="2" height="2" fill="#fffffe"/>
+            <rect x="9" y="6" width="2" height="2" fill="#fffffe"/>
+            <rect x="5" y="9" width="6" height="2" fill="#fffffe"/>
+          </svg>
+          <div class="c-name">hulk</div>
+          <span class="c-tag">Marvel</span>
+        </div>
+
+        <!-- Spider-Man -->
+        <div class="c-card">
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+            <rect width="16" height="16" fill="#0f0e17"/>
+            <rect x="4" y="2" width="8" height="2" fill="#e24b4a"/>
+            <rect x="2" y="4" width="12" height="2" fill="#e24b4a"/>
+            <rect x="1" y="6" width="14" height="6" fill="#e24b4a"/>
+            <rect x="2" y="12" width="12" height="2" fill="#e24b4a"/>
+            <rect x="4" y="14" width="8" height="1" fill="#e24b4a"/>
+            <rect x="5" y="5" width="2" height="2" fill="#fffffe"/>
+            <rect x="9" y="5" width="2" height="2" fill="#fffffe"/>
+            <rect x="4" y="9" width="8" height="1" fill="#0f0e17"/>
+            <rect x="7" y="7" width="2" height="3" fill="#0f0e17"/>
+            <rect x="5" y="7" width="2" height="1" fill="#0f0e17"/>
+            <rect x="9" y="7" width="2" height="1" fill="#0f0e17"/>
+          </svg>
+          <div class="c-name">spider-man</div>
+          <span class="c-tag">Marvel</span>
+        </div>
+
+        <!-- Pikachu -->
+        <div class="c-card">
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+            <rect width="16" height="16" fill="#0f0e17"/>
+            <rect x="3" y="1" width="2" height="3" fill="#ffc800"/>
+            <rect x="11" y="1" width="2" height="3" fill="#ffc800"/>
+            <rect x="4" y="3" width="8" height="7" fill="#ffc800"/>
+            <rect x="2" y="5" width="3" height="3" fill="#ffc800"/>
+            <rect x="11" y="5" width="3" height="3" fill="#ffc800"/>
+            <rect x="5" y="5" width="2" height="2" fill="#0f0e17"/>
+            <rect x="9" y="5" width="2" height="2" fill="#0f0e17"/>
+            <rect x="5" y="8" width="6" height="1" fill="#0f0e17"/>
+            <rect x="3" y="7" width="2" height="2" fill="#e24b4a"/>
+            <rect x="11" y="7" width="2" height="2" fill="#e24b4a"/>
+            <rect x="4" y="10" width="8" height="3" fill="#fac775"/>
+            <rect x="3" y="13" width="4" height="2" fill="#fac775"/>
+            <rect x="9" y="13" width="4" height="2" fill="#fac775"/>
+          </svg>
+          <div class="c-name">pikachu</div>
+          <span class="c-tag">Pokémon</span>
+        </div>
+
+        <!-- Estrela -->
+        <div class="c-card">
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+            <rect width="16" height="16" fill="#0f0e17"/>
+            <rect x="7" y="1" width="2" height="2" fill="#ffc800"/>
+            <rect x="6" y="3" width="4" height="2" fill="#ffc800"/>
+            <rect x="1" y="5" width="14" height="3" fill="#ffc800"/>
+            <rect x="3" y="8" width="10" height="2" fill="#ffc800"/>
+            <rect x="2" y="10" width="5" height="2" fill="#ffc800"/>
+            <rect x="9" y="10" width="5" height="2" fill="#ffc800"/>
+            <rect x="1" y="12" width="4" height="2" fill="#ffc800"/>
+            <rect x="11" y="12" width="4" height="2" fill="#ffc800"/>
+            <rect x="7" y="3" width="2" height="8" fill="#ffda4d"/>
+            <rect x="5" y="5" width="6" height="3" fill="#ffda4d"/>
+          </svg>
+          <div class="c-name">estrela</div>
+          <span class="c-tag">favorito</span>
+        </div>
+
+        <!-- Personalizado -->
+        <div class="c-card">
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+            <rect width="16" height="16" fill="#0f0e17"/>
+            <rect x="2" y="2" width="3" height="3" fill="#e24b4a"/>
+            <rect x="6" y="2" width="3" height="3" fill="#ffc800"/>
+            <rect x="10" y="2" width="3" height="3" fill="#378add"/>
+            <rect x="2" y="6" width="3" height="3" fill="#97c459"/>
+            <rect x="6" y="6" width="3" height="3" fill="#e24b4a"/>
+            <rect x="10" y="6" width="3" height="3" fill="#fac775"/>
+            <rect x="2" y="10" width="3" height="3" fill="#378add"/>
+            <rect x="6" y="10" width="3" height="3" fill="#97c459"/>
+            <rect x="10" y="10" width="3" height="3" fill="#ffc800"/>
+          </svg>
+          <div class="c-name">personalizado</div>
+          <span class="c-tag">sua ideia!</span>
+        </div>
+
+        <!-- DUPLICATAS para loop infinito -->
+        <div class="c-card">
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+            <rect width="16" height="16" fill="#0f0e17"/>
+            <rect x="1" y="4" width="2" height="2" fill="#e24b4a"/>
+            <rect x="3" y="2" width="2" height="2" fill="#e24b4a"/>
+            <rect x="5" y="2" width="2" height="2" fill="#f09595"/>
+            <rect x="7" y="2" width="2" height="2" fill="#f09595"/>
+            <rect x="9" y="2" width="2" height="2" fill="#e24b4a"/>
+            <rect x="11" y="2" width="2" height="2" fill="#e24b4a"/>
+            <rect x="13" y="4" width="2" height="2" fill="#e24b4a"/>
+            <rect x="1" y="6" width="2" height="2" fill="#e24b4a"/>
+            <rect x="3" y="4" width="2" height="4" fill="#e24b4a"/>
+            <rect x="5" y="4" width="6" height="4" fill="#f09595"/>
+            <rect x="11" y="4" width="2" height="4" fill="#e24b4a"/>
+            <rect x="13" y="6" width="2" height="2" fill="#e24b4a"/>
+            <rect x="3" y="8" width="2" height="2" fill="#e24b4a"/>
+            <rect x="5" y="8" width="6" height="2" fill="#f09595"/>
+            <rect x="11" y="8" width="2" height="2" fill="#e24b4a"/>
+            <rect x="5" y="10" width="6" height="2" fill="#e24b4a"/>
+            <rect x="7" y="12" width="2" height="2" fill="#e24b4a"/>
+          </svg>
+          <div class="c-name">coração</div><span class="c-tag">clássico</span>
+        </div>
+        <div class="c-card">
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+            <rect width="16" height="16" fill="#0f0e17"/>
+            <rect x="6" y="1" width="4" height="2" fill="#ffc800"/>
+            <rect x="4" y="3" width="2" height="2" fill="#ffc800"/>
+            <rect x="10" y="3" width="2" height="2" fill="#ffc800"/>
+            <rect x="3" y="5" width="2" height="2" fill="#ffc800"/>
+            <rect x="11" y="5" width="2" height="2" fill="#ffc800"/>
+            <rect x="2" y="7" width="12" height="3" fill="#ffc800"/>
+            <rect x="5" y="10" width="2" height="2" fill="#ffc800"/>
+            <rect x="9" y="10" width="2" height="2" fill="#ffc800"/>
+            <rect x="6" y="12" width="4" height="2" fill="#ffc800"/>
+            <rect x="6" y="4" width="4" height="5" fill="#ffda4d"/>
+          </svg>
+          <div class="c-name">raio</div><span class="c-tag">energia</span>
+        </div>
+        <div class="c-card">
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+            <rect width="16" height="16" fill="#0f0e17"/>
+            <rect x="4" y="1" width="8" height="2" fill="#fac775"/>
+            <rect x="2" y="3" width="2" height="8" fill="#fac775"/>
+            <rect x="12" y="3" width="2" height="8" fill="#fac775"/>
+            <rect x="4" y="11" width="8" height="2" fill="#fac775"/>
+            <rect x="4" y="3" width="8" height="8" fill="#fac77544"/>
+            <rect x="5" y="5" width="2" height="2" fill="#0f0e17"/>
+            <rect x="9" y="5" width="2" height="2" fill="#0f0e17"/>
+            <rect x="4" y="9" width="2" height="1" fill="#0f0e17"/>
+            <rect x="6" y="10" width="4" height="1" fill="#0f0e17"/>
+            <rect x="10" y="9" width="2" height="1" fill="#0f0e17"/>
+          </svg>
+          <div class="c-name">smile</div><span class="c-tag">alegria</span>
+        </div>
+        <div class="c-card">
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+            <rect width="16" height="16" fill="#0f0e17"/>
+            <rect x="3" y="2" width="10" height="2" fill="#639922"/>
+            <rect x="2" y="4" width="12" height="2" fill="#639922"/>
+            <rect x="1" y="6" width="14" height="6" fill="#639922"/>
+            <rect x="2" y="12" width="12" height="2" fill="#639922"/>
+            <rect x="3" y="14" width="10" height="1" fill="#639922"/>
+            <rect x="4" y="3" width="8" height="9" fill="#97c45966"/>
+            <rect x="5" y="6" width="2" height="2" fill="#fffffe"/>
+            <rect x="9" y="6" width="2" height="2" fill="#fffffe"/>
+            <rect x="5" y="9" width="6" height="2" fill="#fffffe"/>
+          </svg>
+          <div class="c-name">hulk</div><span class="c-tag">Marvel</span>
+        </div>
+        <div class="c-card">
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+            <rect width="16" height="16" fill="#0f0e17"/>
+            <rect x="4" y="2" width="8" height="2" fill="#e24b4a"/>
+            <rect x="2" y="4" width="12" height="2" fill="#e24b4a"/>
+            <rect x="1" y="6" width="14" height="6" fill="#e24b4a"/>
+            <rect x="2" y="12" width="12" height="2" fill="#e24b4a"/>
+            <rect x="4" y="14" width="8" height="1" fill="#e24b4a"/>
+            <rect x="5" y="5" width="2" height="2" fill="#fffffe"/>
+            <rect x="9" y="5" width="2" height="2" fill="#fffffe"/>
+            <rect x="4" y="9" width="8" height="1" fill="#0f0e17"/>
+            <rect x="7" y="7" width="2" height="3" fill="#0f0e17"/>
+            <rect x="5" y="7" width="2" height="1" fill="#0f0e17"/>
+            <rect x="9" y="7" width="2" height="1" fill="#0f0e17"/>
+          </svg>
+          <div class="c-name">spider-man</div><span class="c-tag">Marvel</span>
+        </div>
+        <div class="c-card">
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+            <rect width="16" height="16" fill="#0f0e17"/>
+            <rect x="3" y="1" width="2" height="3" fill="#ffc800"/>
+            <rect x="11" y="1" width="2" height="3" fill="#ffc800"/>
+            <rect x="4" y="3" width="8" height="7" fill="#ffc800"/>
+            <rect x="2" y="5" width="3" height="3" fill="#ffc800"/>
+            <rect x="11" y="5" width="3" height="3" fill="#ffc800"/>
+            <rect x="5" y="5" width="2" height="2" fill="#0f0e17"/>
+            <rect x="9" y="5" width="2" height="2" fill="#0f0e17"/>
+            <rect x="5" y="8" width="6" height="1" fill="#0f0e17"/>
+            <rect x="3" y="7" width="2" height="2" fill="#e24b4a"/>
+            <rect x="11" y="7" width="2" height="2" fill="#e24b4a"/>
+            <rect x="4" y="10" width="8" height="3" fill="#fac775"/>
+            <rect x="3" y="13" width="4" height="2" fill="#fac775"/>
+            <rect x="9" y="13" width="4" height="2" fill="#fac775"/>
+          </svg>
+          <div class="c-name">pikachu</div><span class="c-tag">Pokémon</span>
+        </div>
+        <div class="c-card">
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+            <rect width="16" height="16" fill="#0f0e17"/>
+            <rect x="7" y="1" width="2" height="2" fill="#ffc800"/>
+            <rect x="6" y="3" width="4" height="2" fill="#ffc800"/>
+            <rect x="1" y="5" width="14" height="3" fill="#ffc800"/>
+            <rect x="3" y="8" width="10" height="2" fill="#ffc800"/>
+            <rect x="2" y="10" width="5" height="2" fill="#ffc800"/>
+            <rect x="9" y="10" width="5" height="2" fill="#ffc800"/>
+            <rect x="1" y="12" width="4" height="2" fill="#ffc800"/>
+            <rect x="11" y="12" width="4" height="2" fill="#ffc800"/>
+            <rect x="7" y="3" width="2" height="8" fill="#ffda4d"/>
+            <rect x="5" y="5" width="6" height="3" fill="#ffda4d"/>
+          </svg>
+          <div class="c-name">estrela</div><span class="c-tag">favorito</span>
+        </div>
+        <div class="c-card">
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+            <rect width="16" height="16" fill="#0f0e17"/>
+            <rect x="2" y="2" width="3" height="3" fill="#e24b4a"/>
+            <rect x="6" y="2" width="3" height="3" fill="#ffc800"/>
+            <rect x="10" y="2" width="3" height="3" fill="#378add"/>
+            <rect x="2" y="6" width="3" height="3" fill="#97c459"/>
+            <rect x="6" y="6" width="3" height="3" fill="#e24b4a"/>
+            <rect x="10" y="6" width="3" height="3" fill="#fac775"/>
+            <rect x="2" y="10" width="3" height="3" fill="#378add"/>
+            <rect x="6" y="10" width="3" height="3" fill="#97c459"/>
+            <rect x="10" y="10" width="3" height="3" fill="#ffc800"/>
+          </svg>
+          <div class="c-name">personalizado</div><span class="c-tag">sua ideia!</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="pixel-divider" style="max-width:900px;margin:0 auto;">· · · · · · · · · · · · ·</div>
+
+  <!-- COMO FUNCIONA -->
+  <section>
+    <div class="section-title">COMO FUNCIONA?</div>
+    <div class="how-box">
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">
+            <strong>Escolha ou crie seu design</strong>
+            <p>Escolha um modelo do catálogo ou mande a ideia que você quer — personagem, animal, símbolo, o que quiser!</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">
+            <strong>Faça sua encomenda pelo WhatsApp</strong>
+            <p>Preencha o formulário abaixo. Ele vai montar uma mensagem automática pro WhatsApp com todos os detalhes.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">
+            <strong>Receba seu chaveiro único</strong>
+            <p>O Arthur monta pixel por pixel com muito cuidado. Cada peça é artesanal e exclusiva — não existe outra igual.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="pixel-divider" style="max-width:900px;margin:0 auto;">· · · · · · · · · · · · ·</div>
+
+  <!-- FORMULÁRIO -->
+  <section id="encomenda">
+    <div class="section-title">FAÇA SUA ENCOMENDA</div>
+    <div class="form-card">
+
+      <div class="form-row">
+        <label for="f-nome">seu nome</label>
+        <input type="text" id="f-nome" placeholder="Como você se chama?" autocomplete="name" />
+      </div>
+
+      <div class="form-row">
+        <label for="f-contato">seu WhatsApp</label>
+        <input type="tel" id="f-contato" placeholder="(11) 99999-9999" autocomplete="tel" />
+      </div>
+
+      <div class="form-row">
+        <label for="f-pedido">o que você quer?</label>
+        <textarea id="f-pedido" placeholder="Ex: coração vermelho, Pikachu, logo do meu time, personagem personalizado... Quanto mais detalhe, melhor!"></textarea>
+      </div>
+
+      <div class="form-row">
+        <span class="upload-label">imagem de referência (opcional)</span>
+        <div class="upload-area" id="upload-area">
+          <input type="file" id="f-arquivo" accept="image/*" aria-label="Escolher imagem de referência" />
+          <span class="upload-icon">🎨</span>
+          <span class="upload-hint">Clique para escolher uma imagem<br><small>PNG, JPG, GIF — até 5 MB</small></span>
+          <div class="upload-filename" id="upload-filename"></div>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-top:8px;">💡 A imagem não é enviada pelo formulário. Você pode mandar pelo WhatsApp após o contato!</p>
+      </div>
+
+      <!--
+        ATENÇÃO: substitua o número abaixo pelo WhatsApp real do Arthur
+        Formato: código do país + DDD + número, sem espaços ou símbolos
+        Exemplo Brasil: 5511999999999
+      -->
+      <a class="whatsapp-btn" id="whatsapp-btn" href="#" target="_blank" rel="noopener">
+        <svg class="whatsapp-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        ENVIAR PELO WHATSAPP
+      </a>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">PIXEL ARThur</div>
+    <p>
+      Chaveiros artesanais em pixel art, feitos com amor e muitos pontinhos.<br>
+      Cada peça é única — assim como quem a encomenda. ✦<br><br>
+      <span style="font-size:11px;">Feito por um empreendedor de 10 anos 🎮</span>
+    </p>
+  </footer>
+
+  <script>
+    // ── Upload: mostrar nome do arquivo ──
+    document.getElementById('f-arquivo').addEventListener('change', function () {
+      const el = document.getElementById('upload-filename');
+      if (this.files[0]) {
+        el.textContent = '✓ ' + this.files[0].name;
+        el.style.display = 'block';
+      }
+    });
+
+    // ── WhatsApp: montar link com mensagem ──
+    const WHATSAPP_NUMBER = '5511941643984'; // ← SUBSTITUA PELO NÚMERO REAL
+
+    document.getElementById('whatsapp-btn').addEventListener('click', function (e) {
+      e.preventDefault();
+
+      const nome    = document.getElementById('f-nome').value.trim();
+      const contato = document.getElementById('f-contato').value.trim();
+      const pedido  = document.getElementById('f-pedido').value.trim();
+
+      // Validação simples
+      let ok = true;
+      ['f-nome', 'f-contato', 'f-pedido'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el.value.trim()) { el.classList.add('error'); ok = false; }
+        else el.classList.remove('error');
+      });
+      if (!ok) { alert('Preencha nome, WhatsApp e o que você quer antes de enviar!'); return; }
+
+      const arquivo = document.getElementById('f-arquivo').files[0];
+      const temImagem = arquivo ? `\n🖼️ Imagem de referência: vou mandar aqui no chat!` : '';
+
+      const msg = `Olá! Quero fazer uma encomenda no PIXEL ARThur! 🎮\n\n` +
+                  `👤 Nome: ${nome}\n` +
+                  `📱 Contato: ${contato}\n` +
+                  `🎨 Pedido: ${pedido}` +
+                  temImagem;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    });
+
+    // Remover erro ao digitar
+    ['f-nome', 'f-contato', 'f-pedido'].forEach(id => {
+      document.getElementById(id).addEventListener('input', function () {
+        this.classList.remove('error');
+      });
+    });
+  </script>
+
+</body>
+</html>
